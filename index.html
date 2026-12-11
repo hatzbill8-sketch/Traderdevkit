@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trader Kit | Trading Workspace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0a0f12; --card: #11181d; --primary: #00e676; --purple: #b388ff; --text: #ffffff; --muted: #8ba3a8; --border: #1e2a31; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 2rem; }
+        
+        /* Live Ticker */
+        .ticker-wrap { width: 100%; overflow: hidden; background: #05080a; border-bottom: 1px solid var(--border); padding: 0.5rem 0; }
+        .ticker { display: inline-block; white-space: nowrap; animation: ticker 20s linear infinite; }
+        .ticker-item { display: inline-block; margin-right: 2rem; font-size: 0.8rem; font-weight: 600; }
+        .ticker-item span.up { color: var(--primary); }
+        .ticker-item span.down { color: #ff5252; }
+        @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
+
+        /* Header */
+        header { padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; }
+        .logo-icon { background: var(--purple); width: 30px; height: 30px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1rem; color: #000;}
+        .nav-btns { display: flex; gap: 0.5rem; }
+        .btn-sm { padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; font-size: 0.8rem; text-decoration: none; cursor: pointer; border: 1px solid var(--border); color: white; background: transparent; }
+        .btn-sm.green { background: var(--primary); color: #000; border: none; }
+
+        /* Hero */
+        .hero { padding: 3rem 5%; text-align: center; }
+        .pill { border: 1px solid var(--primary); color: var(--primary); display: inline-block; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-bottom: 2rem; }
+        h1 { font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.2; }
+        h1 span { color: var(--purple); }
+        .hero p { color: var(--muted); font-size: 0.9rem; max-width: 500px; margin: 0 auto 2rem auto; line-height: 1.5; }
+
+        /* Action Buttons */
+        .action-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 3rem; }
+        @media(min-width: 600px) { .action-grid { grid-template-columns: 1fr 1fr; } }
+        .btn-lg { padding: 1.2rem; border-radius: 12px; font-weight: 700; font-size: 1rem; display: flex; justify-content: center; align-items: center; gap: 10px; text-decoration: none; transition: 0.2s; }
+        .btn-green { background: var(--primary); color: #000; }
+        .btn-green:hover { background: #00c853; }
+        .btn-white { background: white; color: #000; }
+        .btn-white:hover { background: #e0e0e0; }
+
+        /* Testimonials */
+        .section-title { text-align: center; font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .testimonials { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 3rem; }
+        @media(min-width: 600px) { .testimonials { grid-template-columns: 1fr 1fr; } }
+        .review-card { background: var(--card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); }
+        .reviewer { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #00bcd4; display: flex; justify-content: center; align-items: center; font-weight: 700; color: #000; }
+        .reviewer h4 { font-size: 0.9rem; }
+        .reviewer p { font-size: 0.7rem; color: var(--muted); }
+        .stars { color: #ffb300; font-size: 0.8rem; margin-bottom: 0.5rem; }
+        .review-text { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+        /* Feature Grid */
+        .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .feature-box { background: #0d1620; padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid #1a2a3a; }
+        .feature-box h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .feature-box p { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+        .live-dot { width: 10px; height: 10px; background: var(--primary); border-radius: 50%; display: inline-block; margin-right: 5px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+        
+        footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item">VOL 100 1025.5707 <span class="up">↗</span></div>
+            <div class="ticker-item">VOL 10 10105.8284 <span class="down">↘</span></div>
+            <div class="ticker-item">VOL 25 2840.7036 <span class="down">↘</span></div>
+            <div class="ticker-item">VOL 100 1025.5707 <span class="up">↗</span></div>
+            <div class="ticker-item">VOL 10 10105.8284 <span class="down">↘</span></div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            TRADER KIT
+        </div>
+        <div class="nav-btns">
+            <a href="#" class="btn-sm">API token</a>
+            <a href="login.html" class="btn-sm">Log in</a>
+            <a href="login.html" class="btn-sm green">Sign up</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="pill">FREE DERIV BOTS, AUTOMATION, AND TRADING TOOLS IN ONE WORKSPACE</div>
+        
+        <h1>Welcome to <span>TRADER KIT</span></h1>
+        <p>Structured trading, built for focus. Build, load, and run Deriv bot strategies from a focused workspace made for everyday traders.</p>
+
+        <div class="action-grid">
+            <a href="login.html" class="btn-lg btn-green">📈 Log in and Trade →</a>
+            <a href="login.html" class="btn-lg btn-white">⚡ Create Free Account</a>
+        </div>
+
+        <h2 class="section-title">What people say</h2>
+        <div class="testimonials">
+            <div class="review-card">
+                <div class="reviewer">
+                    <div class="avatar" style="background: #ff5252;">N</div>
+                    <div>
+                        <h4>a Ndlovu</h4>
+                        <p>Synthetic Indices — Johannesburg, Africa</p>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Fast, run them with track results in one place."</p>
+            </div>
+            <div class="review-card">
+                <div class="reviewer">
+                    <div class="avatar" style="background: #00e676;">KO</div>
+                    <div>
+                        <h4>Kevin Omondi</h4>
+                        <p>Rise/Fall Trader — Mombasa, Kenya</p>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Finally a platform that understands East African Deriv traders — fast, clear, and reliable."</p>
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-box">
+                <h3>10</h3>
+                <p>Digit Outcomes</p>
+            </div>
+            <div class="feature-box">
+                <h3>24/7</h3>
+                <p>Synthetic Market Access</p>
+            </div>
+            <div class="feature-box">
+                <h3>Live</h3>
+                <p>Analysis Workspace</p>
+            </div>
+            <div class="feature-box">
+                <h3><span class="live-dot"></span>Live</h3>
+                <p>Market Status</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        &copy; 2026 Trader Kit. All rights reserved. <br> 
+        <span style="font-size: 0.7rem; color: #555;">Trading involves risk. This is a demo/educational platform.</span>
+    </footer>
+
+</body>
+  </html>
