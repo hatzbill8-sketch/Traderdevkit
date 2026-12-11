@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit Submitted | TraderKitDev</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0b0e14; --card: #151a23; --primary: #2962ff; --text: #ffffff; --muted: #848e9c; --success: #0ecb81; --border: #2b3139; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 1rem; }
+        
+        .card { background: var(--card); padding: 3rem 2rem; border-radius: 12px; text-align: center; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); max-width: 450px; width: 100%; }
+        
+        .icon-box { width: 80px; height: 80px; background: rgba(14, 203, 129, 0.1); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 1.5rem auto; }
+        .icon-box svg { width: 40px; height: 40px; fill: var(--success); }
+        
+        h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+        p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem; }
+        
+        .btn { display: inline-block; width: 100%; padding: 1rem; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: 0.3s; }
+        .btn:hover { background: #1e53e5; }
+        
+        .status-box { background: var(--bg); border: 1px solid var(--border); padding: 1rem; border-radius: 8px; margin-bottom: 2rem; text-align: left; font-size: 0.85rem; }
+        .status-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+        .status-row:last-child { margin-bottom: 0; }
+        .status-label { color: var(--muted); }
+        .status-value { font-weight: 600; color: #f39c12; } /* Pending Orange */
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon-box">
+            <!-- Checkmark SVG -->
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        
+        <h1>Deposit Submitted!</h1>
+        <p>Your M-Pesa deposit request has been sent to our brokers. We are verifying your transaction securely.</p>
+        
+        <div class="status-box">
+            <div class="status-row">
+                <span class="status-label">Status</span>
+                <span class="status-value">Pending Approval ⏳</span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">Estimated Time</span>
+                <span class="status-value" style="color: white;">5 - 15 Minutes</span>
+            </div>
+        </div>
+
+        <a href="dashboard.html" class="btn">Return to Dashboard</a>
+    </div>
+
+</body>
+</html>
