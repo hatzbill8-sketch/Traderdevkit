@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | TraderKitDev</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0b0e14; --card: #151a23; --primary: #2962ff; --text: #ffffff; --muted: #848e9c; --success: #0ecb81; --danger: #f6465d; --border: #2b3139; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 2rem 1rem; }
+        
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+        .logo { font-size: 1.4rem; font-weight: 700; }
+        .logo span { color: var(--primary); }
+        
+        .pin-screen { background: var(--card); padding: 2rem; border-radius: 12px; text-align: center; border: 1px solid var(--border); max-width: 400px; margin: 4rem auto; }
+        .pin-screen input { width: 100%; padding: 1rem; font-size: 1.5rem; text-align: center; letter-spacing: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: white; margin-bottom: 1rem; outline: none; }
+        .pin-screen button { width: 100%; padding: 1rem; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+        .admin-content { display: none; }
+        
+        .card { background: var(--card); border-radius: 12px; border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1rem; }
+        .deposit-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+        .amount { font-size: 1.5rem; font-weight: 700; color: var(--success); }
+        .detail { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--muted); }
+        .detail strong { color: var(--text); }
+        
+        .btn-group { display: flex; gap: 1rem; margin-top: 1rem; }
+        .btn-approve { flex: 1; padding: 0.8rem; background: var(--success); color: white; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
+        .btn-reject { flex: 1; padding: 0.8rem; background: var(--danger); color: white; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
+        
+        .empty-state { text-align: center; padding: 3rem; color: var(--muted); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">TraderKitDev<span>.</span> Admin</div>
+            <button onclick="logout()" style="background:none; border:1px solid var(--danger); color:var(--danger); padding:0.5rem 1rem; border-radius:6px; cursor:pointer;">Exit Admin</button>
+        </div>
+
+        <!-- PIN LOCK SCREEN -->
+        <div id="pinScreen" class="pin-screen">
+            <h2 style="margin-bottom: 1rem;">Enter Admin PIN</h2>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Default PIN is 1234</p>
+            <input type="password" id="adminPin" maxlength="4" placeholder="••••">
+            <button onclick="checkPin()">Access Panel</button>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="adminDashboard" class="admin-content">
+            <h2 style="margin-bottom: 1rem;">Pending Deposits</h2>
+            <div id="depositsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // Admin PIN (You can change this)
+        const SECRET_PIN = "1234";
+
+        function checkPin() {
+            const pin = document.getElementById('adminPin').value;
+            if (pin === SECRET_PIN) {
+                document.getElementById('pinScreen').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                loadDeposits();
+            } else {
+                alert("Incorrect PIN");
+            }
+        }
+
+        function loadDeposits() {
+            const container = document.getElementById('depositsContainer');
+            let pending = JSON.parse(localStorage.getItem('pending_deposits')) || [];
+
+            if (pending.length === 0) {
+                container.innerHTML = `<div class="card empty-state">No pending deposits at the moment.</div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            // Show newest first
+            pending.reverse().forEach((dep, index) => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="deposit-header">
+                            <div>
+                                <h3>${dep.name}</h3>
+                                <p style="font-size: 0.8rem; color: var(--muted);">${dep.user}</p>
+                            </div>
+                            <div class="amount">KSh ${dep.amount}</div>
+                        </div>
+                        <div class="detail"><span>Date:</span> <strong>${dep.date}</strong></div>
+                        <div class="detail"><span>Status:</span> <strong style="color: #f39c12;">${dep.status}</strong></div>
+                        
+                        <div class="btn-group">
+                            <button class="btn-approve" onclick="approveDeposit(${dep.id})">Approve</button>
+                            <button class="btn-reject" onclick="rejectDeposit(${dep.id})">Reject</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function approveDeposit(id) {
+            let pending = JSON.parse(localStorage.getItem('pending_deposits')) || [];
+            let deposit = pending.find(d => d.id === id);
+
+            if (!deposit) return;
+
+            // Update the user's balance
+            let user = JSON.parse(localStorage.getItem('tdk_user'));
+            
+            // Note: Because this is LocalStorage, this only works if the admin
+            // and the user are on the SAME device. 
+            if (user && user.email === deposit.user) {
+                user.liveKSH += deposit.amount;
+                user.liveUSD += (deposit.amount / 150); // Assuming rate 150
+                localStorage.setItem('tdk_user', JSON.stringify(user));
+            }
+
+            // Remove from pending list
+            let newPending = pending.filter(d => d.id !== id);
+            localStorage.setItem('pending_deposits', JSON.stringify(newPending));
+
+            alert(`Approved KSh ${deposit.amount} for ${deposit.name}.`);
+            loadDeposits(); // Refresh UI
+        }
+
+        function rejectDeposit(id) {
+            if(!confirm("Are you sure you want to reject this deposit?")) return;
+
+            let pending = JSON.parse(localStorage.getItem('pending_deposits')) || [];
+            let newPending = pending.filter(d => d.id !== id);
+            localStorage.setItem('pending_deposits', JSON.stringify(newPending));
+
+            alert("Deposit rejected.");
+            loadDeposits();
+        }
+
+        function logout() {
+            window.location.href = 'dashboard.html'; // Go back to trading
+        }
+    </script>
+</body>
+  </html>
