@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Success | traderdevkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  .fab-support { position:fixed; bottom:20px; right:20px; width:52px; height:52px; border-radius:50%; background:#00bcd4; color:#fff; display:flex; justify-content:center; align-items:center; font-size:1.3rem; cursor:pointer; z-index:1101; box-shadow:0 6px 18px rgba(0,0,0,0.3); }
+  .support-win { position:fixed; bottom:85px; right:20px; width:280px; background:#161b22; color:#fff; border:1px solid #30363d; border-radius:12px; display:none; flex-direction:column; z-index:2001; overflow:hidden; font-family:'Space Grotesk',sans-serif; }
+  .support-head { background:#00bcd4; color:#000; padding:0.5rem 0.8rem; font-weight:700; display:flex; justify-content:space-between; }
+  .support-body { height:200px; padding:0.6rem; overflow-y:auto; display:flex; flex-direction:column; gap:6px; font-size:0.8rem; background:#0d1117; }
+  .support-msg.bot { background:#161b22; padding:0.4rem 0.6rem; border-radius:8px; align-self:flex-start; max-width:85%; }
+  .support-msg.user { background:#2962ff; padding:0.4rem 0.6rem; border-radius:8px; align-self:flex-end; max-width:85%; }
+  .support-in { display:flex; border-top:1px solid #30363d; }
+  .support-in input { flex:1; padding:0.5rem; background:#0d1117; border:none; color:#fff; outline:none; }
+  .support-in button { background:#00bcd4; color:#000; border:none; padding:0 0.8rem; cursor:pointer; font-weight:700; }
+</style>
+</head>
+<body>
+<header class="site-top"><div class="site-in gut">
+  <a class="brand" href="index.html" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px">
+    <span class="mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M3 3v10M8 5v8M13 2v9"/>
+        <rect x="1.8" y="6" width="2.4" height="4" fill="currentColor"/>
+        <rect x="6.8" y="7.5" width="2.4" height="3.5" fill="currentColor"/>
+        <rect x="11.8" y="4" width="2.4" height="4" fill="currentColor"/>
+      </svg>
+    </span>
+    <span>traderdevkit</span>
+  </a>
+</div></header>
+
+<main class="auth gut">
+  <div class="card" style="text-align:center;">
+    <div style="font-size:2.2rem;margin-bottom:0.6rem;">✅</div>
+    <h1 id="h" style="margin:0;font-size:24px">Done</h1>
+    <p id="p" class="sub" style="margin:0.6rem 0 1.2rem 0;color:var(--muted)"></p>
+    <div class="cta" id="btns" style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;"></div>
+  </div>
+</main>
+
+<!-- Floating Support Bot -->
+<button class="fab-support" onclick="toggleSupport()">💬</button>
+<div class="support-win" id="supportWin">
+  <div class="support-head"><span>Support</span><span onclick="toggleSupport()" style="cursor:pointer;">✕</span></div>
+  <div class="support-body" id="supportBody">
+    <div class="support-msg bot">Hello! Ask about account activation, login, or demo.</div>
+  </div>
+  <div class="support-in">
+    <input id="supportInput" placeholder="Type...">
+    <button onclick="sendSupport()">Send</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="auth.js"></script>
+<script>
+(function () {
+  'use strict';
+  var m = new URLSearchParams(location.search).get('m') || 'welcome';
+  var T = {
+    signup:    ['Check your email', 'We sent a confirmation link to your email. Open it to activate your account, then log in. If you can’t see it, check your spam folder.'],
+    confirmed: ['Email confirmed', 'Your account is active. You’re ready to start practising.'],
+    welcome:   ['Account created', 'Your free practice account is ready, with 10,000 USD of virtual money.'],
+    reset:     ['Password updated', 'Your new password is saved.']
+  };
+  var t = T[m] || T.welcome;
+  document.getElementById('h').textContent = t[0];
+  document.getElementById('p').textContent = t[1];
+  var b = document.getElementById('btns');
+
+  function set(session) {
+    if (m === 'signup') {
+      b.innerHTML = '<a class="btn" href="login.html">Go to log in</a><a class="btn ghostb" href="index.html">Home</a>';
+    } else if (session) {
+      b.innerHTML = '<a class="btn" href="dashboard.html">Open the platform</a>';
+    } else {
+      b.innerHTML = '<a class="btn" href="login.html">Log in</a><a class="btn ghostb" href="index.html">Home</a>';
+    }
+  }
+  set(null);
+  setTimeout(function () { TDK_AUTH.session().then(set); }, 500);
+
+  // Support Bot
+  window.toggleSupport = function(){
+    var w = document.getElementById('supportWin');
+    w.style.display = w.style.display === 'flex' ? 'none' : 'flex';
+  };
+  window.sendSupport = function(){
+    var inp = document.getElementById('supportInput'), text = inp.value.trim();
+    if(!text) return;
+    var body = document.getElementById('supportBody');
+    body.innerHTML += '<div class="support-msg user">' + text + '</div>';
+    inp.value = ''; body.scrollTop = body.scrollHeight;
+    setTimeout(function(){
+      var l = text.toLowerCase(), reply = 'Contact support at 0781556135.';
+      if(l.includes('email') || l.includes('confirm')) reply = 'Open the confirmation link in your email, then log in.';
+      else if(l.includes('demo')) reply = 'Practice gives $10,000 virtual funds.';
+      else if(l.includes('login')) reply = 'Go to login.html to sign in.';
+      body.innerHTML += '<div class="support-msg bot">' + reply + '</div>';
+      body.scrollTop = body.scrollHeight;
+    }, 600);
+  };
+})();
+</script>
+</body>
+  </html>
