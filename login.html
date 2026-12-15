@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Log in to traderdevkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Floating Support Bot styles */
+  .fab-support { position:fixed; bottom:20px; right:20px; width:52px; height:52px; border-radius:50%; background:#00bcd4; color:#fff; display:flex; justify-content:center; align-items:center; font-size:1.3rem; cursor:pointer; z-index:1101; box-shadow:0 6px 18px rgba(0,0,0,0.3); }
+  .support-win { position:fixed; bottom:85px; right:20px; width:280px; background:#161b22; color:#fff; border:1px solid #30363d; border-radius:12px; display:none; flex-direction:column; z-index:2001; overflow:hidden; font-family:'Space Grotesk',sans-serif; }
+  .support-head { background:#00bcd4; color:#000; padding:0.5rem 0.8rem; font-weight:700; display:flex; justify-content:space-between; }
+  .support-body { height:200px; padding:0.6rem; overflow-y:auto; display:flex; flex-direction:column; gap:6px; font-size:0.8rem; background:#0d1117; }
+  .support-msg.bot { background:#161b22; padding:0.4rem 0.6rem; border-radius:8px; align-self:flex-start; max-width:85%; }
+  .support-msg.user { background:#2962ff; padding:0.4rem 0.6rem; border-radius:8px; align-self:flex-end; max-width:85%; }
+  .support-in { display:flex; border-top:1px solid #30363d; }
+  .support-in input { flex:1; padding:0.5rem; background:#0d1117; border:none; color:#fff; outline:none; }
+  .support-in button { background:#00bcd4; color:#000; border:none; padding:0 0.8rem; cursor:pointer; font-weight:700; }
+</style>
+</head>
+<body>
+<header class="site-top"><div class="site-in gut">
+  <a class="brand" href="index.html" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px">
+    <span class="mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M3 3v10M8 5v8M13 2v9"/>
+        <rect x="1.8" y="6" width="2.4" height="4" fill="currentColor"/>
+        <rect x="6.8" y="7.5" width="2.4" height="3.5" fill="currentColor"/>
+        <rect x="11.8" y="4" width="2.4" height="4" fill="currentColor"/>
+      </svg>
+    </span>
+    <span>traderdevkit</span>
+  </a>
+  <nav><a class="btn ghostb" href="index.html">Home</a></nav>
+</div></header>
+
+<main class="auth gut">
+  <div class="card">
+    <div class="note" id="cfgWarn" hidden>
+      <span>Sign-in isn’t switched on for this site yet. You can still try the platform as a guest.</span>
+      <a class="btn ghostb" href="dashboard.html?guest=1">Continue as guest</a>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="f-login" class="form" novalidate hidden>
+      <h1>Log in</h1>
+      <div class="field"><label for="li-email">Email</label><input id="li-email" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com"></div>
+      <div class="field"><label for="li-pw">Password</label><input id="li-pw" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+      <button class="btn" type="submit">Log in</button>
+      <p class="alt"><a href="#forgot" data-f="forgot">Forgot password?</a><a href="#signup" data-f="signup">Create an account</a></p>
+    </form>
+
+    <!-- SIGNUP -->
+    <form id="f-signup" class="form" novalidate hidden>
+      <h1>Create your account</h1>
+      <p class="sub">Free practice account with 10,000 USD virtual balance.</p>
+      <div class="field"><label for="su-name">Display name</label><input id="su-name" type="text" autocomplete="nickname" maxlength="40" placeholder="John Doe"></div>
+      <div class="field"><label for="su-email">Email</label><input id="su-email" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com"></div>
+      <div class="field"><label for="su-pw"><span>Password</span><span>8+ characters</span></label><input id="su-pw" type="password" autocomplete="new-password" placeholder="••••••••"></div>
+      <button class="btn" type="submit">Sign up</button>
+      <p class="alt"><span>Already have an account?</span><a href="#login" data-f="login">Log in</a></p>
+    </form>
+
+    <!-- FORGOT -->
+    <form id="f-forgot" class="form" novalidate hidden>
+      <h1>Reset your password</h1>
+      <p class="sub">We’ll email you a link to choose a new one.</p>
+      <div class="field"><label for="fp-email">Email</label><input id="fp-email" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com"></div>
+      <button class="btn" type="submit">Send reset link</button>
+      <p class="alt"><a href="#login" data-f="login">Back to log in</a></p>
+    </form>
+
+    <!-- NEW PASSWORD -->
+    <form id="f-newpw" class="form" novalidate hidden>
+      <h1>Choose a new password</h1>
+      <div class="field"><label for="np-pw"><span>New password</span><span>8+ characters</span></label><input id="np-pw" type="password" autocomplete="new-password" placeholder="••••••••"></div>
+      <button class="btn" type="submit">Save password</button>
+    </form>
+
+    <div id="msg" class="amsg" role="status"></div>
+  </div>
+</main>
+
+<!-- FLOATING SUPPORT BOT -->
+<button class="fab-support" onclick="toggleSupport()">💬</button>
+<div class="support-win" id="supportWin">
+  <div class="support-head"><span>Support</span><span onclick="toggleSupport()" style="cursor:pointer;">✕</span></div>
+  <div class="support-body" id="supportBody">
+    <div class="support-msg bot">Hello! Ask about login, demo, deposit, or AI.</div>
+  </div>
+  <div class="support-in">
+    <input id="supportInput" placeholder="Type...">
+    <button onclick="sendSupport()">Send</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="auth.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var A = TDK_AUTH, sb = A.sb;
+  var recovering = /type=recovery/.test(location.hash);
+  var emailOk = function (e) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); };
+
+  function say(t, c) { var e = $('#msg'); e.textContent = t || ''; e.className = 'amsg ' + (c || ''); }
+  function show(f) {
+    ['login', 'signup', 'forgot', 'newpw'].forEach(function (x) { $('#f-' + x).hidden = x !== f; });
+    $('#cfgWarn').hidden = !!sb;
+    say('');
+  }
+  function busy(form, on) { var b = form.querySelector('button[type=submit]'); if (b) b.disabled = on; }
+  function needSb() { if (!sb) { say('Sign-in isn’t switched on for this site yet.', 'bad'); return true; } return false; }
+  function netFail(f) { busy(f, false); say('Could not reach the server. Check your connection.', 'bad'); }
+
+  var start = recovering ? 'newpw' : (['#signup', '#forgot'].indexOf(location.hash) > -1 ? location.hash.slice(1) : 'login');
+  show(start);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-f]'), function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); show(a.dataset.f); });
+  });
+
+  $('#f-login').addEventListener('submit', function (e) {
+    e.preventDefault(); if (needSb()) return;
+    var email = $('#li-email').value.trim(), pw = $('#li-pw').value, f = this;
+    if (!emailOk(email) || !pw) { say('Enter your email and password.', 'bad'); return; }
+    busy(f, true); say('Logging in…');
+    sb.auth.signInWithPassword({ email: email, password: pw }).then(function (r) {
+      if (r.error) { busy(f, false); say(r.error.message, 'bad'); return; }
+      location.href = 'dashboard.html';
+    }).catch(function () { netFail(f); });
+  });
+
+  $('#f-signup').addEventListener('submit', function (e) {
+    e.preventDefault(); if (needSb()) return;
+    var name = $('#su-name').value.trim(), email = $('#su-email').value.trim(), pw = $('#su-pw').value, f = this;
+    if (!emailOk(email)) { say('Enter a valid email address.', 'bad'); return; }
+    if (pw.length < 8) { say('Use a password with at least 8 characters.', 'bad'); return; }
+    busy(f, true); say('Creating your account…');
+    sb.auth.signUp({ email: email, password: pw, options: { data: { name: name }, emailRedirectTo: A.page('success.html?m=confirmed') } }).then(function (r) {
+      if (r.error) { busy(f, false); say(r.error.message, 'bad'); return; }
+      location.href = r.data.session ? 'success.html?m=welcome' : 'success.html?m=signup';
+    }).catch(function () { netFail(f); });
+  });
+
+  $('#f-forgot').addEventListener('submit', function (e) {
+    e.preventDefault(); if (needSb()) return;
+    var email = $('#fp-email').value.trim(), f = this;
+    if (!emailOk(email)) { say('Enter a valid email address.', 'bad'); return; }
+    busy(f, true);
+    sb.auth.resetPasswordForEmail(email, { redirectTo: A.page('login.html') }).then(function (r) {
+      busy(f, false);
+      if (r.error) { say(r.error.message, 'bad'); return; }
+      say('If that email has an account, a reset link is on its way.', 'ok');
+    }).catch(function () { netFail(f); });
+  });
+
+  $('#f-newpw').addEventListener('submit', function (e) {
+    e.preventDefault(); if (needSb()) return;
+    var pw = $('#np-pw').value, f = this;
+    if (pw.length < 8) { say('Use a password with at least 8 characters.', 'bad'); return; }
+    busy(f, true);
+    sb.auth.updateUser({ password: pw }).then(function (r) {
+      if (r.error) { busy(f, false); say(r.error.message, 'bad'); return; }
+      location.href = 'success.html?m=reset';
+    }).catch(function () { netFail(f); });
+  });
+
+  if (sb) {
+    sb.auth.onAuthStateChange(function (ev) {
+      if (ev === 'PASSWORD_RECOVERY') { recovering = true; show('newpw'); }
+    });
+    setTimeout(function () {
+      if (recovering) return;
+      A.session().then(function (s) { if (s && !recovering) location.replace('dashboard.html'); });
+    }, 400);
+  }
+
+  // Floating support bot
+  window.toggleSupport = function(){
+    var w = document.getElementById('supportWin');
+    w.style.display = w.style.display === 'flex' ? 'none' : 'flex';
+  };
+  window.sendSupport = function(){
+    var inp = document.getElementById('supportInput'), text = inp.value.trim();
+    if(!text) return;
+    var body = document.getElementById('supportBody');
+    body.innerHTML += '<div class="support-msg user">' + text + '</div>';
+    inp.value = ''; body.scrollTop = body.scrollHeight;
+    setTimeout(function(){
+      var l = text.toLowerCase(), reply = 'Contact support at 0781556135.';
+      if(l.includes('sign') || l.includes('account')) reply = 'Use the Sign up tab to create a free account.';
+      else if(l.includes('password')) reply = 'Click "Forgot password?" to reset it via email.';
+      else if(l.includes('demo')) reply = 'Practice gives $10,000 virtual money.';
+      else if(l.includes('deposit')) reply = 'Manual M-Pesa deposit to 0781556135 (min KSh 1,300).';
+      body.innerHTML += '<div class="support-msg bot">' + reply + '</div>';
+      body.scrollTop = body.scrollHeight;
+    }, 600);
+  };
+})();
+</script>
+</body>
+</html>
